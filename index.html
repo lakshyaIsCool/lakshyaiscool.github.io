@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lakshya Pratap Singh</title>
+<meta name="description" content="Machine learning projects by Lakshya Pratap Singh: flood maps from radar images, a spam filter and a movie recommender you can try in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lakshya Pratap Singh">
+<meta property="og:description" content="Machine learning projects you can try in the browser: flood maps from radar images, a spam filter and a movie recommender.">
+<meta property="og:url" content="https://lakshyaiscool.github.io/">
+<meta property="og:image" content="https://lakshyaiscool.github.io/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lakshyaiscool.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header>
+  <a class="name" href="#top">Lakshya Pratap Singh</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="intro">
+    <h1>I turn machine learning models into apps you can use</h1>
+    <p>I'm Lakshya. I work in Python with satellite images, text and data.</p>
+    <p>This is a real radar image from the 2017 floods in Sri Lanka. Drag the line to see the water my model found in it.</p>
+    <p class="actions">
+      <a class="button" href="#projects">See the projects</a>
+      <a class="button quiet" href="mailto:lakshyachandel08012005@gmail.com">Email me</a>
+    </p>
+    <p class="links"><a href="https://github.com/lakshyaIsCool">GitHub</a> <a href="https://www.linkedin.com/in/lakshya-pratap-singh-185780331/">LinkedIn</a></p>
+  </div>
+  <figure class="map" id="map">
+    <img src="assets/matara-radar.webp" width="512" height="512" alt="Radar image of Matara in Sri Lanka, with a river running into the sea">
+    <img class="water" src="assets/matara-model.png" width="1024" height="1024" alt="The same place with flood water marked in blue by the model">
+    <span class="tag left">Water found by the model</span>
+    <span class="tag right">Radar image</span>
+    <span class="place" style="left:22%;top:59%">Matara</span>
+    <span class="place" style="left:36%;top:91%">Indian Ocean</span>
+    <span class="line" aria-hidden="true"></span>
+    <input id="split" type="range" min="0" max="100" value="56" aria-label="How much of the image shows the water found by the model">
+    <figcaption>Matara, 30 May 2017. Contains modified Copernicus Sentinel data 2017.</figcaption>
+  </figure>
+</section>
+
+<section class="band" id="projects">
+  <div class="two wide-right">
+    <div>
+      <h2>DisasterOps</h2>
+      <p class="lead">Decision support for floods, with a person in charge.</p>
+      <p>During a flood, radar images, river levels and public posts all arrive at once. DisasterOps reads them with several small agents and writes one situation report. Nothing is released until a person approves it.</p>
+      <p>It comes with two real drills: the 2017 Sri Lanka floods and Hurricane Harvey.</p>
+      <p class="links"><a href="https://github.com/lakshyaIsCool/disasterops">Code</a> <a href="https://github.com/lakshyaIsCool/disasterops/blob/main/docs/evaluation.md">How it was tested</a></p>
+      <p class="tools">Python, LangGraph, PyTorch, FastAPI, PostGIS, React</p>
+    </div>
+    <figure class="shot">
+      <a href="assets/disasterops.jpg"><img src="assets/disasterops.jpg" width="1280" height="800" loading="lazy" alt="DisasterOps showing alerts on the left, a flood map with shelter routes in the middle, and the report on the right"></a>
+      <figcaption>The Sri Lanka drill, with the report waiting for approval</figcaption>
+    </figure>
+  </div>
+
+  <ol class="flow">
+    <li><b>Read</b> Radar images, river data, public posts, population and roads</li>
+    <li><b>Check</b> Every figure must match the record it came from</li>
+    <li><b>Report</b> One report that links to its evidence and shows a range for its estimates</li>
+    <li><b>Approve</b> A person edits, rejects or approves that exact version</li>
+  </ol>
+
+  <h3>Tested on floods the models had never seen</h3>
+  <div class="scores">
+    <div>
+      <p><b>Finding flood water</b><br>Overlap with maps drawn by people, where 1 is a perfect match (IoU)</p>
+      <div class="bar"><span>My model</span><i style="width:46%"></i><b>0.46</b></div>
+      <div class="bar low"><span>Simple cutoff</span><i style="width:17%"></i><b>0.17</b></div>
+    </div>
+    <div>
+      <p><b>Sorting public posts</b><br>Average score over all categories, where 1 is perfect (macro F1)</p>
+      <div class="bar"><span>My model</span><i style="width:67%"></i><b>0.67</b></div>
+      <div class="bar low"><span>Word counts</span><i style="width:59%"></i><b>0.59</b></div>
+    </div>
+    <div class="count"><strong>263</strong> automated tests run on every change to the code</div>
+  </div>
+
+  <div class="check">
+    <div class="checkhead">
+      <h3>See where the model is right and wrong</h3>
+      <div class="tabs" id="areas" role="group" aria-label="Choose a place">
+        <button type="button" aria-pressed="true" data-area="matara">Matara</button>
+        <button type="button" aria-pressed="false" data-area="ranna">Ranna</button>
+        <button type="button" aria-pressed="false" data-area="ridiyagama">Ridiyagama</button>
+        <button type="button" aria-pressed="false" data-area="wadiyegoda">Wadiyegoda</button>
+      </div>
+    </div>
+    <div class="trio" id="trio">
+      <figure><div><img data-k="radar" src="assets/matara-radar.webp" width="512" height="512" loading="lazy" alt="Radar image"></div><figcaption><b>Radar image</b> Smooth water looks dark</figcaption></figure>
+      <figure><div><img data-k="radar" src="assets/matara-radar.webp" width="512" height="512" loading="lazy" alt=""><img data-k="model" src="assets/matara-model.png" width="1024" height="1024" loading="lazy" alt="Water found by the model"></div><figcaption><b>My model</b> <span id="share-model">Flood water on 7.8% of the area</span></figcaption></figure>
+      <figure><div><img data-k="radar" src="assets/matara-radar.webp" width="512" height="512" loading="lazy" alt=""><img data-k="people" src="assets/matara-people.png" width="1024" height="1024" loading="lazy" alt="Water drawn by people"></div><figcaption><b>Drawn by people</b> <span id="share-people">Flood water on 16.8% of the area</span></figcaption></figure>
+    </div>
+    <p class="note">Bright blue is flood water and dark blue is the sea, lakes and rivers that are always there. Across all 42 test images the model misses 44% of the water, mostly flooded plants and narrow channels. That's why reports show a range and wait for a person. Grading damaged buildings from above doesn't work well enough yet, so reports leave those grades out.</p>
+  </div>
+</section>
+
+<section class="band orange" id="spam">
+  <div class="two">
+    <div>
+      <h2>Is this message spam?</h2>
+      <p class="lead">Type a message or pick an example.</p>
+      <p>The model from my Spam Detection project runs right here in your browser. Nothing you type is sent anywhere.</p>
+      <p>On 1,034 test messages it was right 97.1% of the time. It caught 108 of 138 spam messages and never blocked a normal one.</p>
+      <p class="links"><a href="https://github.com/lakshyaIsCool/spam-detection">Code</a></p>
+      <p class="tools">Python, scikit-learn, NLTK, TF-IDF, Naive Bayes, Streamlit</p>
+    </div>
+    <div class="phone">
+      <label for="message">Message</label>
+      <textarea id="message" rows="4" maxlength="1000" spellcheck="false">Congratulations! You have won a free prize. Call now to claim your cash reward</textarea>
+      <div class="tabs" id="examples" role="group" aria-label="Examples">
+        <button type="button" data-text="Congratulations! You have won a free prize. Call now to claim your cash reward">A prize</button>
+        <button type="button" data-text="Can you send me the notes from yesterday's class?">A friend</button>
+        <button type="button" data-text="Your parcel is held. Pay the fee at www.example.com to release it">A scam it misses</button>
+      </div>
+      <div class="verdict" id="verdict" aria-live="polite">
+        <p class="answer"><strong id="answer">Spam</strong> <span id="chance">Spam score 97 of 100</span></p>
+        <div class="meter"><i id="meter" style="width:97%"></i></div>
+        <p id="why">Words that point to spam: <b>claim</b>, <b>prize</b>, <b>won</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="movies">
+  <div class="two">
+    <div>
+      <h2>Find five similar movies</h2>
+      <p class="lead">Search 4,806 movies and see the closest matches.</p>
+      <p>It compares the plot, genres, keywords, cast and director. Two identical movies would score 100.</p>
+      <p>Made with <a href="https://github.com/indrajeet120">indrajeet120</a>, who wrote most of the code.</p>
+      <p class="links"><a href="https://github.com/lakshyaIsCool/Movie-Recommendation-Systems">Code</a></p>
+      <p class="tools">Python, scikit-learn, pandas, Streamlit, OMDb API</p>
+    </div>
+    <div>
+      <label for="movie">Movie</label>
+      <div class="search">
+        <input id="movie" type="text" value="The Dark Knight Rises" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="titles" aria-autocomplete="list">
+        <ul id="titles" role="listbox" aria-label="Matching movies" hidden></ul>
+      </div>
+      <div class="tabs" id="picks" role="group" aria-label="Quick picks">
+        <button type="button">Toy Story</button>
+        <button type="button">Iron Man</button>
+        <button type="button">Interstellar</button>
+      </div>
+      <div class="matches" id="matches" aria-live="polite">
+        <div class="bar"><span>The Dark Knight</span><i style="width:42%"></i><b>42</b></div>
+        <div class="bar"><span>Batman Returns</span><i style="width:32%"></i><b>32</b></div>
+        <div class="bar"><span>Batman</span><i style="width:32%"></i><b>32</b></div>
+        <div class="bar"><span>Batman Forever</span><i style="width:32%"></i><b>32</b></div>
+        <div class="bar"><span>Batman Begins</span><i style="width:32%"></i><b>32</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep">
+  <div class="pair">
+    <article>
+      <a class="frame" href="assets/pdf-search.png"><img src="assets/pdf-search.png" width="1600" height="929" loading="lazy" alt="Company PDF Search showing the gate pass that matches the number 458"></a>
+      <h2>Company PDF Search</h2>
+      <p>Finds the right page in folders full of PDFs. Search for an invoice number, a gate pass or a material, and it shows the file, the page and the matching text. Scanned pages are read with OCR.</p>
+      <p>Documents and the search index stay on your own computer. The picture uses sample documents.</p>
+      <p class="links"><a href="https://github.com/lakshyaIsCool/company-pdf-search-agent">Code</a></p>
+      <p class="tools">Python, Streamlit, PyMuPDF, Tesseract OCR, SQLite</p>
+    </article>
+    <article>
+      <a class="frame" href="assets/change-captioning.png"><img src="assets/change-captioning.png" width="1600" height="1000" loading="lazy" alt="Diagram: before and after images go through ResNet-50, then a Transformer decoder writes a caption"></a>
+      <h2>Change captioning</h2>
+      <p>Describes in one sentence what changed between two satellite or aerial images. A Transformer decoder looks at the image before, the image after and the difference between them.</p>
+      <p>A vision-language model describes the same pair without any training on the dataset, so the two can be compared.</p>
+      <p class="links"><a href="https://github.com/lakshyaIsCool/RSICC-Project">Code</a></p>
+      <p class="tools">Python, PyTorch, ResNet-50, Transformers, Qwen2-VL, Gradio</p>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <h2>What I work with</h2>
+  <dl class="skills">
+    <div><dt>Languages</dt><dd>Python</dd><dd>TypeScript</dd><dd>SQL</dd></div>
+    <div><dt>Machine learning</dt><dd>PyTorch</dd><dd>Hugging Face</dd><dd>scikit-learn</dd><dd>LangGraph</dd><dd>pandas and NumPy</dd></div>
+    <div><dt>Apps and data</dt><dd>Streamlit and Gradio</dd><dd>FastAPI</dd><dd>React</dd><dd>PostgreSQL</dd><dd>SQLite</dd></div>
+    <div><dt>Tooling</dt><dd>Docker</dd><dd>GitHub Actions</dd><dd>pytest</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="band deep" id="contact">
+  <h2>Get in touch</h2>
+  <p><a class="mail" href="mailto:lakshyachandel08012005@gmail.com">lakshyachandel08012005<wbr>@gmail.com</a></p>
+  <p class="links"><a href="https://www.linkedin.com/in/lakshya-pratap-singh-185780331/">LinkedIn</a> <a href="https://github.com/lakshyaIsCool">GitHub</a></p>
+  <p class="credits">Radar images and hand-drawn water maps: Sen1Floods11 by Cloud to Street. Contains modified Copernicus Sentinel data 2017. Map in the DisasterOps picture: OpenStreetMap contributors. Movie data: TMDB 5000 dataset.</p>
+</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
