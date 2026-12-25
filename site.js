@@ -12,13 +12,17 @@ slide();
 
 // Model and hand-drawn maps, share of each area under flood water
 const shares = { matara: [7.8, 16.8], ranna: [4.9, 16.7], ridiyagama: [8.6, 21.2], wadiyegoda: [5.3, 6.8] };
-$("areas").addEventListener("click", ({ target }) => {
+let wanted = "matara";
+$("areas").addEventListener("click", async ({ target }) => {
   const area = target.dataset.area;
   if (!area) return;
+  wanted = area;
   for (const b of $("areas").children) b.setAttribute("aria-pressed", String(b === target));
-  for (const img of $("trio").querySelectorAll("img")) {
-    img.src = `assets/${area}-${img.dataset.k}.${img.dataset.k === "radar" ? "webp" : "png"}`;
-  }
+  // Load all three first, so water from one place never shows on the map of another.
+  const file = (k) => `assets/${area}-${k}.${k === "radar" ? "webp" : "png"}`;
+  await Promise.allSettled(["radar", "model", "people"].map((k) => Object.assign(new Image(), { src: file(k) }).decode()));
+  if (wanted !== area) return;
+  for (const img of $("trio").querySelectorAll("img")) img.src = file(img.dataset.k);
   $("share-model").textContent = `Flood water on ${shares[area][0]}% of the area`;
   $("share-people").textContent = `Flood water on ${shares[area][1]}% of the area`;
 });
